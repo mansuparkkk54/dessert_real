@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dessert :-))</title>
+  <meta name="description" content="구움과자, 케이크, 찹쌀떡을 파는 디저트 쇼핑몰 dessert :-))">
+  <meta name="theme-color" content="#F0EEE9">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상단: 로고 + 검색 · 로그인 · 장바구니 -->
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="logo" href="#/">dessert <span class="logo-smile">:-))</span></a>
+      <ul class="user-menu">
+        <li><a href="#/products?focus=search">검색</a></li>
+        <li><a href="#/login" id="accountLink">로그인</a></li>
+        <li><a href="#/cart">장바구니 <span class="cart-count" id="cartCount">0</span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 메뉴: script.js 의 CATEGORIES 로 채웁니다 -->
+  <nav class="nav" aria-label="상품 메뉴">
+    <ul class="wrap nav-list" id="navList"></ul>
+  </nav>
+
+  <main id="main">
+
+    <!-- 첫 화면 -->
+    <section class="view" id="view-home" aria-labelledby="homeTitle">
+      <h1 class="sr-only" id="homeTitle" tabindex="-1">dessert :-)) 디저트 쇼핑몰</h1>
+
+      <section class="hero" aria-label="디저트 사진 슬라이드">
+        <div class="hero-photos" id="heroPhotos">
+          <img class="is-active" data-photo="canele" alt="돌 접시에 담은 까눌레" width="1600" height="1100">
+          <img data-photo="strawberryCake" alt="딸기 생크림 케이크" width="1600" height="1100">
+          <img data-photo="strawberryMochi" alt="생딸기 찹쌀떡" width="1600" height="1100">
+          <img data-photo="madeleine" alt="마들렌" width="1600" height="1100">
+        </div>
+        <div class="hero-panel">
+          <div class="hero-texts" id="heroTexts">
+            <div class="hero-text is-active">
+              <h2>커피 옆자리는<br>구움과자 차지</h2>
+              <p>마들렌, 까눌레, 휘낭시에를 한 개씩 골라 담으세요.</p>
+              <a class="btn" href="#/products?category=구움과자">구움과자 보기</a>
+            </div>
+            <div class="hero-text">
+              <h2>축하할 일이 없어도<br>케이크는 좋으니까</h2>
+              <p>딸기 생크림, 바스크 치즈, 우유 크림 롤 중에 골라보세요.</p>
+              <a class="btn" href="#/products?category=케이크">케이크 보기</a>
+            </div>
+            <div class="hero-text">
+              <h2>말랑한 떡 속에<br>딸기 한 알</h2>
+              <p>생딸기와 콩, 두 가지 찹쌀떡을 만나보세요.</p>
+              <a class="btn" href="#/products?category=찹쌀떡">찹쌀떡 보기</a>
+            </div>
+            <div class="hero-text">
+              <h2>고르기 어려운 날엔<br>조금씩 다 담기</h2>
+              <p>종류가 달라도 장바구니에 모아 한 번에 주문할 수 있어요.</p>
+              <a class="btn" href="#/products">전체 상품 보기</a>
+            </div>
+          </div>
+          <div class="hero-controls">
+            <div class="hero-dots" id="heroDots"></div>
+            <button class="hero-pause" id="heroPause" type="button">멈춤</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap block" aria-labelledby="catTitle">
+        <h2 class="block-title" id="catTitle">어떤 식감이 끌리나요?</h2>
+        <div class="cat-list" id="catList"></div>
+      </section>
+
+      <section class="wrap block" aria-labelledby="pickTitle">
+        <div class="block-head">
+          <h2 class="block-title" id="pickTitle">처음이라면 이 네 가지</h2>
+          <a class="text-link" href="#/products">전체 상품 보기</a>
+        </div>
+        <div class="product-grid" id="pickGrid"></div>
+      </section>
+
+      <section class="grades" id="grades" aria-labelledby="gradeTitle">
+        <div class="wrap">
+          <h2 class="block-title" id="gradeTitle" tabindex="-1">많이 드실수록 더 크게 웃어요</h2>
+          <p class="grades-lead">가입하면 <strong id="joinPointText"></strong>를 바로 드리고, 누적 결제 금액에 따라 적립률이 올라가요.</p>
+          <ol class="grade-list" id="gradeList"></ol>
+        </div>
+      </section>
+    </section>
+
+    <!-- 상품 목록 -->
+    <section class="view wrap page" id="view-products" hidden aria-labelledby="productsTitle">
+      <h1 class="page-title" id="productsTitle" tabindex="-1">전체 상품</h1>
+      <div class="filter-row">
+        <div class="chips" id="categoryChips" role="group" aria-label="분류 고르기"></div>
+        <form class="search" id="searchForm" role="search">
+          <label class="sr-only" for="searchInput">상품 검색</label>
+          <input id="searchInput" type="search" placeholder="예: 딸기" autocomplete="off" maxlength="30">
+          <button class="btn btn-small" type="submit">검색</button>
+        </form>
+      </div>
+      <p class="result-text" id="resultText" aria-live="polite"></p>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- 상품 상세 -->
+    <section class="view wrap page" id="view-product" hidden aria-label="상품 상세"></section>
+
+    <!-- 장바구니 -->
+    <section class="view wrap page" id="view-cart" hidden aria-labelledby="cartTitle">
+      <h1 class="page-title" id="cartTitle" tabindex="-1">장바구니</h1>
+      <div id="cartBody"></div>
+    </section>
+
+    <!-- 체험 결제 -->
+    <section class="view wrap page" id="view-checkout" hidden aria-labelledby="checkoutTitle">
+      <h1 class="page-title" id="checkoutTitle" tabindex="-1">체험 결제</h1>
+      <p class="notice">실제로 돈이 나가거나 상품이 배송되지 않아요. 주문 내역만 남습니다.</p>
+      <form class="split" id="checkoutForm" novalidate>
+        <div>
+          <h2 class="sub-title">받는 분</h2>
+          <div class="field">
+            <label for="receiver">이름</label>
+            <input id="receiver" name="receiver" type="text" maxlength="20" autocomplete="off">
+            <p class="error" data-error="receiver"></p>
+          </div>
+          <div class="field">
+            <label for="address">배송지</label>
+            <input id="address" name="address" type="text" maxlength="100" autocomplete="off" aria-describedby="addressHint">
+            <p class="hint" id="addressHint">체험이니 실제 주소 대신 예시를 적어도 돼요.</p>
+            <p class="error" data-error="address"></p>
+          </div>
+          <h2 class="sub-title">포인트 사용</h2>
+          <div class="field">
+            <label for="usePoints">사용할 포인트 <span class="label-note" id="pointBalance"></span></label>
+            <div class="inline-field">
+              <input id="usePoints" name="usePoints" type="text" inputmode="numeric" value="0" autocomplete="off">
+              <button class="btn-line" type="button" data-action="use-all-points">모두 사용</button>
+            </div>
+          </div>
+        </div>
+        <aside class="summary" id="checkoutSummary" aria-label="주문 요약"></aside>
+      </form>
+    </section>
+
+    <!-- 주문 완료 -->
+    <section class="view wrap page page-narrow" id="view-complete" hidden aria-label="주문 완료"></section>
+
+    <!-- 로그인 -->
+    <section class="view wrap page page-narrow" id="view-login" hidden aria-labelledby="loginTitle">
+      <h1 class="page-title" id="loginTitle" tabindex="-1">로그인</h1>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">이메일</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="loginPassword">비밀번호</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password">
+        </div>
+        <p class="error" data-error="login" role="alert"></p>
+        <button class="btn btn-wide" type="submit">로그인</button>
+      </form>
+      <p class="form-foot">처음 오셨나요? <a class="text-link" href="#/signup">회원가입</a></p>
+    </section>
+
+    <!-- 회원가입 -->
+    <section class="view wrap page page-narrow" id="view-signup" hidden aria-labelledby="signupTitle">
+      <h1 class="page-title" id="signupTitle" tabindex="-1">회원가입</h1>
+      <p class="notice">교육용 체험 쇼핑몰이라 회원 정보는 지금 쓰는 브라우저에만 저장돼요. 다른 곳에서 쓰는 비밀번호는 적지 마세요.</p>
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="signupName">이름</label>
+          <input id="signupName" name="name" type="text" maxlength="20" autocomplete="name">
+          <p class="error" data-error="name"></p>
+        </div>
+        <div class="field">
+          <label for="signupEmail">이메일</label>
+          <input id="signupEmail" name="email" type="email" maxlength="80" autocomplete="username">
+          <p class="error" data-error="email"></p>
+        </div>
+        <div class="field">
+          <label for="signupPassword">비밀번호 <span class="label-note">8자 이상</span></label>
+          <input id="signupPassword" name="password" type="password" maxlength="64" autocomplete="new-password">
+          <p class="error" data-error="password"></p>
+        </div>
+        <div class="field">
+          <label for="signupPassword2">비밀번호 확인</label>
+          <input id="signupPassword2" name="password2" type="password" maxlength="64" autocomplete="new-password">
+          <p class="error" data-error="password2"></p>
+        </div>
+        <button class="btn btn-wide" type="submit" id="signupButton">가입하기</button>
+      </form>
+      <p class="form-foot">이미 회원인가요? <a class="text-link" href="#/login">로그인</a></p>
+    </section>
+
+    <!-- 마이페이지 -->
+    <section class="view wrap page" id="view-mypage" hidden aria-label="마이페이지"></section>
+
+    <!-- 사진 출처 -->
+    <section class="view wrap page" id="view-credits" hidden aria-labelledby="creditsTitle">
+      <h1 class="page-title" id="creditsTitle" tabindex="-1">사진 출처</h1>
+      <p class="notice">위키미디어 공용의 무료 라이선스 사진이며, 화면 크기에 맞춰 일부를 잘라 보여줍니다.</p>
+      <ul class="credit-list" id="creditList"></ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer-logo">dessert :-))</p>
+      <p>AI 활용 교육에서 만든 체험용 쇼핑몰입니다. 실제 결제와 배송은 이루어지지 않아요.</p>
+      <p><a class="text-link" href="#/credits">사진 출처</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="notice">이 쇼핑몰을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
